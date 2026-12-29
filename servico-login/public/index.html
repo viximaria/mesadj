@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Minha cabine · Spotify</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header id="topo"><a class="mc" href="/">Minha cabine</a><nav id="abas" hidden aria-label="Seções"><a href="#biblioteca">Biblioteca</a><a href="#sets">Sets</a></nav><div id="conta" hidden><span id="quem"></span><button class="b" id="sair">Sair</button></div></header>
+<main>
+<div id="aviso" role="alert" hidden></div>
+
+<section id="v-entrar" hidden>
+ <div class="entrar"><div class="pos am"><div><h1>Traga suas músicas para a cabine</h1><p class="lead">Entre com o Spotify para organizar sua biblioteca com BPM, tom e energia, montar sets e mandar cada set de volta como playlist.</p></div><div><a class="b gd" href="/auth/login">Entrar com Spotify</a><p class="leg">Você vai para a página do Spotify e volta para cá.</p></div></div><canvas id="discos" aria-hidden="true"></canvas></div>
+ <div class="tres"><div><b>O que esta página faz</b><p>Lê suas músicas curtidas e as suas playlists, e cria playlists privadas com os seus sets.</p></div><div><b>O que ela não faz</b><p>Não toca nem mixa as músicas. Para mixar o que está no Spotify, use o rekordbox, o Serato ou o djay.</p></div><div><b>Seus dados</b><p>A chave de acesso fica guardada cifrada no servidor. Você pode desconectar quando quiser, e a autorização vence sozinha em 6 meses.</p></div></div>
+</section>
+
+<section id="v-biblioteca" hidden>
+ <div class="bar"><h1>Biblioteca</h1><span id="bi-n" class="leg"></span></div>
+ <div class="ferr"><button class="b p" id="bi-curtidas">Importar curtidas</button><div class="sel"><select id="bi-pl" aria-label="Playlist para importar"><option value="">Importar uma playlist…</option></select></div><input id="bi-busca" type="search" placeholder="Buscar música, artista ou etiqueta" aria-label="Buscar"><div class="lin" id="bi-filtro"></div></div>
+ <p class="res" id="bi-r" aria-live="polite"></p>
+ <div id="bi-lista"></div>
+ <p class="leg" id="bi-vazia" hidden>Sua biblioteca está vazia. Comece importando as curtidas ou uma playlist.</p>
+</section>
+
+<section id="v-sets" hidden>
+ <div class="bar"><h1>Sets</h1><button class="b p" id="st-novo">Novo set</button></div>
+ <div class="sets"><ul id="st-lista"></ul><div id="st-ed"><p class="leg" id="st-vazio">Crie um set ou escolha um da lista.</p><div id="st-corpo" hidden>
+  <div class="cab"><input id="st-nome" aria-label="Nome do set" maxlength="100"><span id="st-salvo" class="leg" aria-live="polite"></span></div>
+  <div class="num3"><div><b id="st-qt">0</b><span>músicas</span></div><div><b id="st-dur">0:00</b><span>de duração</span></div><div><b id="st-bpm">–</b><span>BPM</span></div></div>
+  <svg id="st-curva" role="img" aria-label="Curva de energia do set"></svg>
+  <ol id="st-mus"></ol>
+  <p class="leg">Adicione músicas pelo botão + na Biblioteca.</p>
+  <div class="lin"><button class="b gd" id="st-spotify">Criar playlist no Spotify</button><button class="vol" id="st-apagar">Apagar este set</button></div>
+  <p class="res" id="st-r" aria-live="polite"></p>
+ </div></div></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+# sistema
+.DS_Store
+Thumbs.db
+
+# dependências e build
+node_modules/
+dist/
+
+# segredos: nunca subir
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
